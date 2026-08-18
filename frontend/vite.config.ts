@@ -4,6 +4,10 @@ import path from 'node:path';
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    outDir: path.resolve(__dirname, '../dist'),
+    emptyOutDir: true,
+  },
   resolve: {
     alias: {
       '@tech-recommender/shared': path.resolve(__dirname, '../shared/src/index.ts'),
