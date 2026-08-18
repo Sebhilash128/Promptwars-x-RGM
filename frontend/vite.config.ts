@@ -1,11 +1,26 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
+import fs from 'node:fs';
+
+function dualDistPlugin() {
+  return {
+    name: 'dual-dist-sync',
+    closeBundle() {
+      const frontendDist = path.resolve(__dirname, 'dist');
+      const rootDist = path.resolve(__dirname, '../dist');
+      if (fs.existsSync(frontendDist)) {
+        fs.mkdirSync(rootDist, { recursive: true });
+        fs.cpSync(frontendDist, rootDist, { recursive: true });
+      }
+    },
+  };
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), dualDistPlugin()],
   build: {
-    outDir: path.resolve(__dirname, '../dist'),
+    outDir: 'dist',
     emptyOutDir: true,
   },
   resolve: {
