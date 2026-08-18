@@ -124,7 +124,7 @@ export const ReelPlayer: React.FC<ReelPlayerProps> = ({
 
         {reel.subtopics && reel.subtopics.length > 0 && (
           <div className="subtopics-chips">
-            {reel.subtopics.map((sub, idx) => (
+            {reel.subtopics.map((sub: string, idx: number) => (
               <span key={idx} className="chip">
                 #{sub}
               </span>
