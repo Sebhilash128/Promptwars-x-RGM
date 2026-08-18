@@ -1,0 +1,3 @@
+[build]
+  command = "npm --workspace @tech-recommender/shared run build && npm --workspace @tech-recommender/frontend run build"
+  publish = "frontend/dist"
