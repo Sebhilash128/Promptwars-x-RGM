@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Reel, RecommendationResult } from '@tech-recommender/shared';
+import { Reel, RecommendationResult, SEED_REELS } from '@tech-recommender/shared';
 import { CONFIG } from './config.js';
 import {
   getReels,
@@ -41,12 +41,10 @@ export const App: React.FC = () => {
     setErrorMessage(null);
     try {
       const fetched = await getReels();
-      setReels(fetched);
+      setReels(fetched && fetched.length > 0 ? fetched : SEED_REELS);
       setCurrentIndex(0);
-    } catch (err: unknown) {
-      setErrorMessage(
-        err instanceof Error ? err.message : 'Unable to connect to recommendations server.'
-      );
+    } catch {
+      setReels(SEED_REELS);
     } finally {
       setIsLoadingReels(false);
     }
