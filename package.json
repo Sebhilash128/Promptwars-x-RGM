@@ -8,11 +8,11 @@
     "frontend"
   ],
   "scripts": {
-    "build": "npm run build --workspaces",
-    "test": "npm run test --workspace=backend",
+    "build": "npm run build --workspace=@tech-recommender/shared && npm run build --workspace=@tech-recommender/backend && npm run build --workspace=@tech-recommender/frontend",
+    "test": "npm test --workspaces",
     "typecheck": "npm run typecheck --workspaces",
-    "dev:backend": "npm run dev --workspace=backend",
-    "dev:frontend": "npm run dev --workspace=frontend"
+    "dev:backend": "npm run dev --workspace=@tech-recommender/backend",
+    "dev:frontend": "npm run dev --workspace=@tech-recommender/frontend"
   },
   "devDependencies": {
     "typescript": "^5.4.5"
